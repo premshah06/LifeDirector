@@ -1,0 +1,59 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      target: production
+    env_file: .env
+    environment:
+      APP_ENV: production
+    volumes:
+      - ./data:/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      target: production
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: always
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+    # Internal only — not exposed to host in prod
+    expose:
+      - "11434"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: always
+
+  whisper:
+    image: onerahmet/openai-whisper-asr-webservice:latest-cpu
+    environment:
+      ASR_MODEL: base
+    expose:
+      - "9000"
+    restart: always
+
+  # fal.ai — cloud API, no local service required.
+
+volumes:
+  ollama_models:
+
+networks:
+  default:
+    name: lifedirector_prod

@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #050914;
+    --color-surface: #0a1628;
+    --color-gold: #d4a853;
+  }
+
+  html {
+    @apply bg-navy-950 text-slate-100;
+    scroll-behavior: smooth;
+  }
+
+  /* Film grain overlay on body */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    z-index: 9999;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background-color: rgba(212, 168, 83, 0.3);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-700 rounded-full;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-amber-film text-navy-950 font-mono text-sm font-medium px-4 py-2 rounded
+           hover:bg-amber-glow active:scale-95 transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply text-slate-400 font-mono text-sm px-4 py-2 rounded border border-navy-700
+           hover:border-amber-film hover:text-amber-film active:scale-95 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-navy-900 border border-navy-700 rounded-lg p-6
+           transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(212,168,83,0.06)];
+  }
+
+  .input {
+    @apply bg-navy-800 border border-navy-700 rounded px-3 py-2 text-slate-100 font-mono text-sm
+           focus:outline-none focus:ring-1 focus:ring-amber-film focus:border-amber-film
+           placeholder:text-slate-500 w-full transition-colors duration-200;
+  }
+}
+
+/* ── Speech bubble animation ─────────────────────────────────────────────── */
+@keyframes speechFadeInOut {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(4px) scale(0.92); }
+  12%  { opacity: 1; transform: translateX(-50%) translateY(0)   scale(1); }
+  75%  { opacity: 1; transform: translateX(-50%) translateY(0)   scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-4px) scale(0.96); }
+}
+
+/* ── Page-level scroll snap feel ────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
